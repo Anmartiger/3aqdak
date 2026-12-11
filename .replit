@@ -1,0 +1,20 @@
+# 3aqdak on Replit: Next.js app + Qwen3-4B-Instruct on CPU (llama.cpp) + Replit PostgreSQL.
+modules = ["nodejs-22", "postgresql-16"]
+run = "bash scripts/start.sh"
+
+[nix]
+channel = "stable-25_05"
+# Fallback model server, used only if the pinned llama.cpp build lacks system libraries (see scripts/start.sh).
+packages = ["llama-cpp"]
+
+[deployment]
+deploymentTarget = "vm"
+build = ["sh", "-c", "npm ci && npm run build"]
+run = ["bash", "scripts/start.sh"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[env]
+LLM_MODEL = "qwen3-4b-instruct"

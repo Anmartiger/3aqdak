@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* The annotated contract: a paper sheet on a navy desk, marked up with highlighters. */
+@theme {
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+  --font-doc: var(--font-naskh), var(--font-readex), serif;
+
+  --color-desk: #0b1e33;
+  --color-desk-2: #102a45;
+  --color-desk-3: #17365a;
+  --color-paper: #fcfcf9;
+  --color-paper-2: #f1f2ee;
+  --color-ink: #16212e;
+  --color-ink-soft: #55616f;
+  --color-teal: #7eede0;
+  --color-teal-deep: #0b6f67;
+
+  --color-hi: #ff8b7b;
+  --color-med: #ffd24d;
+  --color-low: #9fe3b0;
+  --color-inc: #b7b9c9;
+}
+
+html { background: var(--color-desk); }
+body { min-height: 100dvh; color: #e7edf4; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@layer components {
+/* ---------- paper ---------- */
+.sheet {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 3px rgba(2, 10, 20, 0.35), 0 24px 48px -18px rgba(2, 10, 20, 0.7);
+}
+/* the margin rule of a legal pad, on the reading-start side */
+.ruled { position: relative; }
+.ruled::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 3.25rem; width: 1px; background: #e9b9b2; }
+.doc { font-family: var(--font-doc); font-size: 1.06rem; line-height: 2.15; }
+[lang="en"] .doc, .doc[lang="en"] { line-height: 1.85; }
+
+/* ---------- highlighter ---------- */
+.mark {
+  --hl: transparent;
+  background-image: linear-gradient(176deg, transparent 14%, var(--hl) 16%, var(--hl) 84%, transparent 88%);
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.12em;
+  transition: background-size 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+[dir="ltr"] .mark { background-position: left center; }
+.mark[data-status="high"] { --hl: color-mix(in srgb, var(--color-hi) 62%, transparent); background-size: 100% 100%; }
+.mark[data-status="medium"] { --hl: color-mix(in srgb, var(--color-med) 62%, transparent); background-size: 100% 100%; }
+.mark[data-status="low"] { --hl: color-mix(in srgb, var(--color-low) 60%, transparent); background-size: 100% 100%; }
+.mark[data-status="incomplete"] {
+  background-image: repeating-linear-gradient(135deg, rgba(120, 124, 150, 0.28) 0 2px, transparent 2px 7px);
+  background-size: 100% 100%;
+}
+.swatch-high { background: var(--color-hi); }
+.swatch-medium { background: var(--color-med); }
+.swatch-low { background: var(--color-low); }
+.swatch-descriptive { background: #d9dde3; }
+.swatch-pending { background: rgba(255, 255, 255, 0.14); }
+.swatch-incomplete { background: repeating-linear-gradient(135deg, #8f93ad 0 2px, #c9cbd8 2px 5px); }
+
+/* page being read */
+@keyframes scan { from { top: 0; } to { top: 100%; } }
+.scanline { position: absolute; inset-inline: 0; height: 2px; background: var(--color-teal); box-shadow: 0 0 14px 3px rgba(126, 237, 224, 0.55); animation: scan 1.8s ease-in-out infinite alternate; }
+
+/* ---------- desk controls ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0.6rem 1.15rem; font-size: 0.9rem; font-weight: 600; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.btn-teal { background: var(--color-teal); color: var(--color-desk); }
+.btn-teal:hover { background: #b4f6ee; }
+.btn-line { border: 1px solid rgba(126, 237, 224, 0.35); color: #d6fbf6; }
+.btn-line:hover { border-color: var(--color-teal); background: rgba(126, 237, 224, 0.07); }
+.btn-ink { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink:hover { background: #26354a; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.field { width: 100%; border-radius: 0.7rem; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(3, 14, 26, 0.45); padding: 0.65rem 0.85rem; font-size: 0.92rem; color: inherit; }
+.field::placeholder { color: #7f91a6; }
+.field-paper { border-color: #d5d9de; background: #fff; color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+.sheet :focus-visible { outline-color: var(--color-teal-deep); }
+.slab { background: var(--color-desk-2); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 1.1rem; }
+
+}
+
+/* ---------- motion ---------- */
+/* Each animation's resting style is its final frame, so reduced motion simply shows the finished state. */
+@keyframes logo-swipe { from { transform: scaleX(0); } }
+.logo-anim .logo-hl { transform-box: fill-box; transform-origin: right center; animation: logo-swipe 0.7s 0.25s cubic-bezier(0.6, 0, 0.2, 1) both; }
+[dir="ltr"] .logo-anim .logo-hl { transform-origin: left center; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(var(--from-x, 14px)); } }
+@keyframes draw { from { stroke-dashoffset: var(--len, 400); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes beam { from { top: -2%; opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+@keyframes glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.8; } }
+
+.film-beam { position: absolute; inset-inline: 0; height: 64px; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(126, 237, 224, 0.16) 70%, rgba(126, 237, 224, 0.9) 98%, transparent);
+  animation: beam 1.7s cubic-bezier(0.45, 0, 0.55, 1) both; }
+.film-rise { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.film-slide { animation: slide-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+[dir="rtl"] .film-slide { --from-x: -14px; }
+.film-draw { stroke-dasharray: var(--len, 400); animation: draw var(--dur, 1.4s) cubic-bezier(0.55, 0, 0.3, 1) both; }
+.film-grow { transform-origin: bottom; animation: grow-y 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.desk-glow { position: absolute; inset: -20% -10% auto; height: 70%; pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgba(126, 237, 224, 0.13), transparent 70%); animation: glow 7s ease-in-out infinite; }
+
+/* the clause being reviewed right now */
+.mark[data-active] {
+  background-image: linear-gradient(100deg, transparent 20%, rgba(126, 237, 224, 0.35) 45%, transparent 70%);
+  background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

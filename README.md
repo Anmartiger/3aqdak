@@ -6,7 +6,7 @@
 
 **Read your contract before you sign it.**
 
-Photograph or upload a contract. 3aqdak splits it into clauses, explains each one in plain Arabic or English,
+Photograph or Upload a contract. 3aqdak splits it into clauses, explains each one in plain Arabic or English,
 colours it by how much attention it needs, and shows the Jordanian law article behind every judgement.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-16212e?logo=nextdotjs)
